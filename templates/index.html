@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniDiag | Smart Fault Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 OmniDiag</h1>
+    <p class="subtitle">AI-powered multimodal diagnostics — for any system, any time.</p>
+
+    <form id="analyze-form" enctype="multipart/form-data">
+      <textarea name="message" placeholder="Describe the issue or upload a photo..."></textarea>
+      <input type="file" name="image" accept="image/*" />
+      <button type="submit">Analyze</button>
+    </form>
+
+    <div class="response-box" id="response-box"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("analyze-form");
+    const responseBox = document.getElementById("response-box");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      responseBox.textContent = "Analyzing... please wait ⏳";
+
+      const res = await fetch("/analyze", { method: "POST", body: formData });
+      const data = await res.json();
+
+      if (data.response) {
+        responseBox.textContent = data.response;
+      } else {
+        responseBox.textContent = "Error: " + data.error;
+      }
+    });
+  </script>
+</body>
+</html>
